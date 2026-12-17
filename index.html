@@ -2,629 +2,363 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FishCarePlus | Smart Aquarium System</title>
 
-<title>FishCarePlus | Smart Aquarium System</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
 
-<style>
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-}
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f9fc;
+            color: #243447;
+            line-height: 1.7;
+        }
 
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background: #f4f8fa;
-    color: #263b46;
-    line-height: 1.7;
-}
+        header {
+            background: #102a43;
+            color: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
 
-:root {
-    --navy: #073b4c;
-    --teal: #087e8b;
-    --light: #e6f4f5;
-    --white: #ffffff;
-}
+        header h2 {
+            color: #4dd0e1;
+        }
 
-nav {
-    background: var(--navy);
-    color: white;
-    padding: 18px 7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    position: sticky;
-    top: 0;
-    z-index: 100;
-}
+        nav a {
+            color: white;
+            text-decoration: none;
+            margin-left: 20px;
+            font-size: 14px;
+        }
 
-.logo {
-    font-size: 24px;
-    font-weight: bold;
-}
+        nav a:hover {
+            color: #4dd0e1;
+        }
 
-nav ul {
-    display: flex;
-    list-style: none;
-    gap: 22px;
-}
+        .hero {
+            background: linear-gradient(135deg, #102a43, #176b87);
+            color: white;
+            text-align: center;
+            padding: 100px 20px;
+        }
 
-nav a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-}
+        .hero h1 {
+            font-size: 44px;
+            margin-bottom: 15px;
+        }
 
-nav a:hover {
-    color: #70d6d0;
-}
+        .hero p {
+            max-width: 750px;
+            margin: auto;
+            font-size: 18px;
+        }
 
-.hero {
-    background: linear-gradient(120deg, #073b4c, #087e8b);
-    color: white;
-    padding: 100px 8%;
-    text-align: center;
-}
+        .hero .tagline {
+            color: #80deea;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
 
-.hero h1 {
-    font-size: 52px;
-    margin-bottom: 15px;
-}
+        section {
+            padding: 65px 10%;
+        }
 
-.hero p {
-    max-width: 750px;
-    margin: auto;
-    font-size: 18px;
-}
+        section h2 {
+            color: #176b87;
+            margin-bottom: 20px;
+            font-size: 30px;
+        }
 
-.hero .tag {
-    display: inline-block;
-    background: rgba(255,255,255,0.15);
-    padding: 8px 18px;
-    border-radius: 30px;
-    margin-bottom: 22px;
-}
+        section p {
+            margin-bottom: 15px;
+        }
 
-section {
-    padding: 75px 8%;
-    scroll-margin-top: 70px;
-}
+        .content-card {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-top: 20px;
+            box-shadow: 0 3px 12px rgba(0,0,0,0.06);
+        }
 
-.section-title {
-    text-align: center;
-    color: var(--navy);
-    font-size: 32px;
-    margin-bottom: 15px;
-}
+        .content-card h3 {
+            color: #176b87;
+            margin-bottom: 10px;
+        }
 
-.section-desc {
-    text-align: center;
-    max-width: 750px;
-    margin: 0 auto 40px;
-    color: #60727c;
-}
+        ul {
+            padding-left: 25px;
+        }
 
-.about {
-    background: white;
-}
+        li {
+            margin-bottom: 8px;
+        }
 
-.about-content {
-    max-width: 900px;
-    margin: auto;
-    text-align: center;
-}
+        .highlight {
+            background: #e4f5f8;
+            border-left: 5px solid #176b87;
+            padding: 20px;
+            margin-top: 20px;
+            border-radius: 5px;
+        }
 
-.cards {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-    gap: 25px;
-}
+        footer {
+            background: #102a43;
+            color: white;
+            text-align: center;
+            padding: 25px;
+        }
 
-.card {
-    background: white;
-    border-radius: 12px;
-    padding: 25px;
-    box-shadow: 0 4px 18px rgba(0,0,0,0.06);
-    transition: 0.3s;
-}
+        footer p {
+            margin: 5px;
+        }
 
-.card:hover {
-    transform: translateY(-5px);
-}
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                gap: 12px;
+            }
 
-.card h3 {
-    color: var(--teal);
-    margin-bottom: 10px;
-}
+            nav {
+                text-align: center;
+            }
 
-.card p {
-    color: #60727c;
-    font-size: 14px;
-}
+            nav a {
+                display: inline-block;
+                margin: 5px;
+            }
 
-.icon {
-    font-size: 35px;
-    margin-bottom: 10px;
-}
+            .hero h1 {
+                font-size: 32px;
+            }
 
-.hardware {
-    background: var(--light);
-}
-
-.architecture {
-    background: white;
-}
-
-.architecture-box {
-    background: #e6f4f5;
-    border: 2px solid #087e8b;
-    padding: 20px;
-    text-align: center;
-    border-radius: 10px;
-    font-weight: bold;
-    margin: 12px auto;
-    max-width: 550px;
-}
-
-.arrow {
-    text-align: center;
-    color: var(--teal);
-    font-size: 28px;
-}
-
-.software {
-    background: #f4f8fa;
-}
-
-.gallery {
-    background: white;
-}
-
-.gallery-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-    gap: 20px;
-}
-
-.gallery-item {
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 4px 15px rgba(0,0,0,0.08);
-}
-
-.gallery-item img {
-    width: 100%;
-    height: 220px;
-    object-fit: cover;
-    display: block;
-}
-
-.gallery-item p {
-    padding: 15px;
-    font-weight: bold;
-    color: var(--navy);
-}
-
-.app-section {
-    background: var(--light);
-}
-
-.app-image {
-    max-width: 700px;
-    width: 100%;
-    display: block;
-    margin: 30px auto;
-    border-radius: 12px;
-}
-
-.team {
-    background: white;
-    text-align: center;
-}
-
-.team-box {
-    max-width: 750px;
-    margin: auto;
-    padding: 30px;
-    background: var(--light);
-    border-radius: 12px;
-}
-
-footer {
-    background: var(--navy);
-    color: white;
-    text-align: center;
-    padding: 30px;
-}
-
-footer p {
-    font-size: 14px;
-}
-
-@media(max-width: 850px) {
-    nav {
-        flex-direction: column;
-        gap: 12px;
-    }
-
-    nav ul {
-        flex-wrap: wrap;
-        justify-content: center;
-        gap: 12px;
-    }
-
-    .hero h1 {
-        font-size: 36px;
-    }
-
-    section {
-        padding: 55px 6%;
-    }
-}
-</style>
+            section {
+                padding: 45px 7%;
+            }
+        }
+    </style>
 </head>
 
 <body>
 
-<!-- NAVIGATION -->
-<nav>
-    <div class="logo">🐠 FishCarePlus</div>
+<header>
+    <h2>FishCarePlus</h2>
 
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#hardware">Hardware</a></li>
-        <li><a href="#software">Software</a></li>
-        <li><a href="#architecture">Architecture</a></li>
-        <li><a href="#gallery">Gallery</a></li>
-        <li><a href="#team">Team</a></li>
-    </ul>
-</nav>
+    <nav>
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#hardware">Hardware</a>
+        <a href="#software">Software</a>
+        <a href="#database">Database</a>
+        <a href="#team">Team</a>
+    </nav>
+</header>
 
-<!-- HOME -->
-<header class="hero" id="home">
-    <div class="tag">Humber College | Capstone Project</div>
-
+<section class="hero" id="home">
+    <p class="tagline">SMART AQUARIUM MONITORING AND CONTROL SYSTEM</p>
     <h1>FishCarePlus</h1>
 
     <p>
-        Smart Aquarium Monitoring and Control System
+        An intelligent aquarium monitoring and control system designed
+        to make aquarium management easier through sensor technology,
+        embedded systems, database communication and an Android application.
+    </p>
+</section>
+
+<section id="about">
+    <h2>About the Project</h2>
+
+    <p>
+        FishCarePlus is a capstone project developed as part of the
+        Computer Engineering Technology program at Humber Polytechnic.
     </p>
 
-    <p style="margin-top:20px;">
-        Bringing intelligent monitoring, real-time data
-        and remote aquarium management together.
-    </p>
-</header>
-
-<!-- ABOUT -->
-<section class="about" id="about">
-
-    <h2 class="section-title">About Our Project</h2>
-
-    <p class="section-desc">
-        An intelligent aquarium monitoring and control solution
-        developed as part of the Computer Engineering Technology
-        capstone project at Humber College.
+    <p>
+        The project focuses on monitoring important aquarium conditions
+        and providing users with a convenient way to access system
+        information and control supported functions through a mobile
+        application.
     </p>
 
-    <div class="about-content">
+    <div class="highlight">
+        <strong>Project Goal:</strong>
+        To integrate hardware, sensors, software and mobile technology
+        into one connected aquarium monitoring and control system.
+    </div>
+</section>
+
+<section id="hardware">
+    <h2>Hardware Components</h2>
+
+    <p>
+        The system uses a Raspberry Pi 4 as its central processing unit.
+        Sensors collect information, while connected output components
+        support selected aquarium control functions.
+    </p>
+
+    <div class="content-card">
+        <h3>Sensors</h3>
+        <ul>
+            <li><strong>DS18B20:</strong> Measures water temperature.</li>
+            <li><strong>pH Sensor:</strong> Monitors aquarium water pH.</li>
+            <li><strong>LTR-329:</strong> Measures ambient light to support aquarium lid status detection.</li>
+            <li><strong>VL53L0X:</strong> Measures distance using time-of-flight technology.</li>
+            <li><strong>HX711:</strong> Interfaces with a load cell for weight measurements.</li>
+        </ul>
+    </div>
+
+    <div class="content-card">
+        <h3>Output and Control Components</h3>
+        <ul>
+            <li>Servo or stepper motor mechanism.</li>
+            <li>Relay module for switching connected devices.</li>
+            <li>Water pump and solenoid valve.</li>
+            <li>240 × 320 SPI LCD display.</li>
+            <li>Arduino for motor control.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="software">
+    <h2>Software and System Architecture</h2>
+
+    <p>
+        FishCarePlus connects hardware and software to allow aquarium
+        information to be collected, transmitted and accessed through
+        a mobile application.
+    </p>
+
+    <div class="content-card">
+        <h3>System Workflow</h3>
+        <ul>
+            <li>Sensors collect information from the aquarium environment.</li>
+            <li>The Raspberry Pi receives and processes sensor readings.</li>
+            <li>Collected information is sent to Firebase Realtime Database.</li>
+            <li>The Android application accesses available information.</li>
+            <li>Users can send supported control commands through the application.</li>
+            <li>The Raspberry Pi processes commands and communicates with connected output components.</li>
+        </ul>
+    </div>
+
+    <div class="highlight">
+        <strong>Communication Flow:</strong>
+        Sensors → Raspberry Pi → Firebase → Android Application
+        <br>
+        Android Application → Firebase → Raspberry Pi → Output Components
+    </div>
+</section>
+
+<section id="database">
+    <h2>Database Integration</h2>
+
+    <p>
+        Firebase Realtime Database is used to exchange information
+        between the Raspberry Pi and the Android application.
+    </p>
+
+    <div class="content-card">
+        <h3>Database Functions</h3>
+        <ul>
+            <li>Stores and updates sensor readings.</li>
+            <li>Allows the mobile application to retrieve available data.</li>
+            <li>Supports communication of control commands.</li>
+            <li>Helps connect the hardware system with the mobile interface.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="mobile-app">
+    <h2>Android Application</h2>
+
+    <p>
+        The FishCarePlus Android application provides a user-friendly
+        interface for accessing aquarium information and controlling
+        supported system functions.
+    </p>
+
+    <div class="content-card">
+        <h3>Application Features</h3>
+        <ul>
+            <li>Accesses available sensor information.</li>
+            <li>Displays aquarium monitoring data.</li>
+            <li>Supports remote commands for connected components.</li>
+            <li>Communicates with Firebase Realtime Database.</li>
+        </ul>
+    </div>
+</section>
+
+<section id="challenges">
+    <h2>Technical Challenges and Solutions</h2>
+
+    <div class="content-card">
+        <h3>I²C Address Conflict</h3>
         <p>
-            FishCarePlus is designed to monitor aquarium conditions
-            using connected sensors and a Raspberry Pi 4.
-            Sensor information is transmitted to Firebase, allowing
-            users to view system information through an Android
-            application.
+            The VL53L0X and LTR-329 sensors share the same I²C address.
+            Separate I²C buses were used to allow both sensors to operate
+            without an address conflict.
         </p>
+    </div>
 
-        <br>
-
+    <div class="content-card">
+        <h3>Non-Blocking Pump Operation</h3>
         <p>
-            The system also provides remote control capabilities
-            for selected aquarium operations, helping demonstrate
-            how embedded systems, databases and mobile applications
-            can work together.
+            The pump operation was moved into a background thread so
+            that longer pump cycles would not interrupt the main sensor
+            monitoring loop.
         </p>
     </div>
 
-</section>
-
-<!-- HARDWARE -->
-<section class="hardware" id="hardware">
-
-    <h2 class="section-title">Hardware Components</h2>
-
-    <p class="section-desc">
-        The hardware combines sensors, controllers and output
-        devices to monitor and control aquarium operations.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🌡️</div>
-            <h3>DS18B20</h3>
-            <p>
-                Waterproof temperature sensor used to measure
-                aquarium water temperature.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">💧</div>
-            <h3>pH Sensor</h3>
-            <p>
-                Measures the aquarium water's pH level to
-                monitor water conditions.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">💡</div>
-            <h3>LTR-329</h3>
-            <p>
-                Ambient light sensor used for detecting
-                aquarium lid open and closed conditions.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">📏</div>
-            <h3>VL53L0X</h3>
-            <p>
-                Time-of-flight distance sensor used for
-                distance and motion-related monitoring.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚖️</div>
-            <h3>HX711 Load Cell</h3>
-            <p>
-                Load cell interface used to measure weight
-                through the connected weighing sensor.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🖥️</div>
-            <h3>Raspberry Pi 4</h3>
-            <p>
-                Central processing unit that collects sensor
-                readings and communicates with Firebase.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">⚙️</div>
-            <h3>Servo / Stepper</h3>
-            <p>
-                Used to operate the aquarium's automated
-                mechanical control mechanism.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔌</div>
-            <h3>Relay & Solenoid Valve</h3>
-            <p>
-                Electrical control components used to
-                operate connected aquarium equipment.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- SOFTWARE -->
-<section class="software" id="software">
-
-    <h2 class="section-title">Software & Technologies</h2>
-
-    <p class="section-desc">
-        Multiple software technologies work together to
-        provide monitoring, communication and control.
-    </p>
-
-    <div class="cards">
-
-        <div class="card">
-            <div class="icon">🐍</div>
-            <h3>Python</h3>
-            <p>
-                Handles sensor readings, hardware communication
-                and system operations on the Raspberry Pi.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🔥</div>
-            <h3>Firebase</h3>
-            <p>
-                Real-time database used to store telemetry
-                and communicate remote control commands.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">📱</div>
-            <h3>Android Application</h3>
-            <p>
-                Provides a mobile interface for users to
-                monitor system information and control
-                supported functions.
-            </p>
-        </div>
-
-        <div class="card">
-            <div class="icon">🍓</div>
-            <h3>Raspberry Pi</h3>
-            <p>
-                Connects the hardware and software components
-                into one integrated embedded system.
-            </p>
-        </div>
-
-    </div>
-
-</section>
-
-<!-- ARCHITECTURE -->
-<section class="architecture" id="architecture">
-
-    <h2 class="section-title">System Architecture</h2>
-
-    <p class="section-desc">
-        FishCarePlus connects physical sensors, embedded
-        processing, cloud storage and mobile communication.
-    </p>
-
-    <div class="architecture-box">
-        Aquarium Sensors
-    </div>
-
-    <div class="arrow">↓</div>
-
-    <div class="architecture-box">
-        Raspberry Pi 4
-        <br>
-        Sensor Data Processing
-    </div>
-
-    <div class="arrow">↓</div>
-
-    <div class="architecture-box">
-        Firebase Realtime Database
-        <br>
-        Telemetry and Commands
-    </div>
-
-    <div class="arrow">↓</div>
-
-    <div class="architecture-box">
-        Android Application
-        <br>
-        Monitoring and Remote Control
-    </div>
-
-    <p class="section-desc" style="margin-top:30px;">
-        Control commands can also travel from the mobile
-        application through Firebase to the Raspberry Pi,
-        which operates the connected hardware.
-    </p>
-
-</section>
-
-
-<!-- PROJECT GALLERY -->
-<section class="gallery" id="gallery">
-
-    <h2 class="section-title">Project Gallery</h2>
-
-    <p class="section-desc">
-        Explore our FishCarePlus prototype, hardware
-        integration and mobile application.
-    </p>
-
-    <div class="gallery-grid">
-
-        <div class="gallery-item">
-            <img src="images/project1.jpg"
-                 alt="FishCarePlus prototype">
-            <p>FishCarePlus Prototype</p>
-        </div>
-
-        <div class="gallery-item">
-            <img src="images/project2.jpg"
-                 alt="FishCarePlus hardware">
-            <p>Hardware Integration</p>
-        </div>
-
-        <div class="gallery-item">
-            <img src="images/project3.jpg"
-                 alt="FishCarePlus mobile application">
-            <p>Android Mobile Application</p>
-        </div>
-
-    </div>
-
-</section>
-
-
-<!-- MOBILE APP -->
-<section class="app-section" id="app">
-
-    <h2 class="section-title">Mobile Application</h2>
-
-    <p class="section-desc">
-        The Android application provides an interface for
-        viewing aquarium information and interacting with
-        supported system controls.
-    </p>
-
-    <img class="app-image"
-         src="images/app.jpg"
-         alt="FishCarePlus Android application">
-
-</section>
-
-<!-- TEAM -->
-<section class="team" id="team">
-
-    <h2 class="section-title">Project Team</h2>
-
-    <p class="section-desc">
-        Developed as a Computer Engineering Technology
-        capstone project at Humber College.
-    </p>
-
-    <div class="team-box">
-
-        <h3>FishCarePlus</h3>
-
+    <div class="content-card">
+        <h3>System Reliability</h3>
         <p>
-            Computer Engineering Technology
+            Error handling and pump safety limits were added to improve
+            the reliability of sensor monitoring and system operation.
+        </p>
+    </div>
+</section>
+
+<section id="team">
+    <h2>Project Development</h2>
+
+    <p>
+        FishCarePlus was developed through teamwork, research, hardware
+        integration, software development and continuous testing.
+        The project provided an opportunity to apply classroom knowledge
+        to a practical engineering challenge.
+    </p>
+
+    <div class="content-card">
+        <h3>Acknowledgements</h3>
+        <p>
+            Special thanks to Humber Polytechnic, the Faculty of Applied
+            Sciences & Technology (FAST), our professors and project
+            coordinators for their guidance and support throughout
+            this capstone project.
         </p>
 
         <p>
-            Humber College
+            I would also like to thank my teammates for their
+            collaboration, dedication and contributions to FishCarePlus.
         </p>
-
-        <br>
-
-        <p>
-            Designed, developed and integrated by
-            the FishCarePlus project team.
-        </p>
-
     </div>
-
 </section>
 
-<!-- FOOTER -->
 <footer>
-
-    <h2>FishCarePlus</h2>
-
-    <p>
-        Smart Aquarium Monitoring and Control System
-    </p>
-
-    <p>
-        Humber College | Computer Engineering Technology
-    </p>
-
-    <p style="margin-top:15px;">
-        © 2026 FishCarePlus Capstone Project
-    </p>
-
+    <p><strong>FishCarePlus</strong></p>
+    <p>Computer Engineering Technology | Humber Polytechnic</p>
+    <p>© 2026 FishCarePlus Project</p>
 </footer>
 
 </body>
 </html>
-
